@@ -13,6 +13,7 @@ Une **source** est un projet DKNR qui parle à un type d'appareil et publie ses 
 | [Zendure](zendure.md) | Onduleurs et batteries | API MQTT Zendure | non | oui |
 | [APSystems](apsystems.md) | Onduleurs solaires | API locale de l'ECU | non | oui |
 | [Verisure](verisure.md) | Alarme Verisure France | Cloud Verisure (API de l'application) | oui | oui |
+| [Toshiba](toshiba.md) | Climatiseurs avec module wifi | Cloud Toshiba (API de l'application) | oui | oui |
 
 
 ## Ce qui est commun à toutes les sources
