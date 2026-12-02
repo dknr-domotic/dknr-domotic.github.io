@@ -29,6 +29,7 @@ Avec la racine `dknr` (réglable dans chaque projet, à garder identique partout
 | `dknr/set/<source>/<appareil>/<entité>` | → source | Une commande : la valeur voulue. |
 | `dknr/room/<source>/<appareil>/<entité>` | DKNR Domotic → | L'identifiant de la pièce de l'entité. |
 | `dknr/data/<type>/<id>/<champ>` | DKNR Domotic → | Des données qui ne sont pas des entités, comme les pièces. |
+| `dknr/data/boot/<source>` | source → | Démarrage de la source : `1` pendant qu'elle envoie toutes ses valeurs, puis `0` (voir ci-dessous). |
 
 Description d'une entité (discovery) :
 
@@ -45,6 +46,21 @@ Description d'une entité (discovery) :
 
 - `type` vaut `binary`, `number`, `enum` (liste de choix) ou `text`.
 - `options` donne, pour une liste, la correspondance entre la clé publiée et son libellé (traduit selon la langue choisie dans la configuration de la source).
+
+
+## Le démarrage d'une source
+
+Quand une source démarre, elle renvoie toutes ses valeurs d'un coup : c'est sa pile de démarrage. Pour que ces valeurs rejouées ne déclenchent pas de scène (une télécommande ne doit pas se rallumer toute seule), la source l'annonce :
+
+| Topic | Valeur |
+| --- | --- |
+| `dknr/data/boot/<source>` | `1` au démarrage, `0` quand la pile de démarrage est envoyée. |
+
+- Entre `1` et `0`, DKNR Domotic met les valeurs à jour mais les valeurs répétées et les télécommandes de cette source ne déclenchent pas de scène.
+- Sans `0`, la protection s'arrête d'elle-même au bout de 5 minutes.
+- Ce topic n'est **pas retenu**.
+- Une source qui ne l'annonce pas est protégée pendant 60 secondes après sa discovery.
+- Une source ne republie jamais un événement (bouton de télécommande, scène) à son démarrage.
 
 
 ## Les pièces
