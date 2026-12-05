@@ -14,6 +14,7 @@ Une **source** est un projet DKNR qui parle à un type d'appareil et publie ses 
 | [APSystems](apsystems.md) | Onduleurs solaires | API locale de l'ECU | non | oui |
 | [Verisure](verisure.md) | Alarme Verisure France | Cloud Verisure (API de l'application) | oui | oui |
 | [Toshiba](toshiba.md) | Climatiseurs avec module wifi | Cloud Toshiba (API de l'application) | oui | oui |
+| [UniFi](unifi.md) | Réseau, caméras Protect, NAS, présence des téléphones | API locale des consoles UniFi OS | non | oui |
 
 
 ## Ce qui est commun à toutes les sources
@@ -37,7 +38,11 @@ L'identifiant d'un appareil est toujours stable : il ne dépend pas du nom que v
 
 ### Le démarrage
 
-Au démarrage, une source publie sa discovery (`dknr/discovery/<source>`). DKNR Domotic note l'heure et ignore pendant une minute les valeurs répétées de cette source pour ne pas déclencher de scènes par erreur.
+Au démarrage, une source envoie d'un coup toutes ses valeurs : c'est sa pile de démarrage. Elle l'annonce sur `dknr/data/boot/<source>` : `1` pendant qu'elle l'envoie, puis `0`. Entre les deux, DKNR Domotic ignore les valeurs répétées et les télécommandes de cette source (5 minutes au plus), pour ne pas déclencher de scènes par erreur. Une source qui ne l'annonce pas est protégée 60 secondes après sa discovery. Voir [le format DKNR](../demarrer/format-dknr.md).
+
+### Le défaut
+
+Les sources qui dépendent d'un lien fragile (clé USB, cloud d'un fabricant, console sur le réseau) publient une entité de défaut (`fault`, ou `FAULT` pour Teleinfo) : `1` quand la source n'est pas connectée ou ne reçoit plus de réponse depuis un moment, `0` sinon. Elle est déclarée comme alerte (binaire « problem » dans Home Assistant) et apparaît dans l'[état de la maison](../domotic/etat.md) de DKNR Domotic.
 
 
 ## Écrire une nouvelle source

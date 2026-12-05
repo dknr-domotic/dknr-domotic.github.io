@@ -16,8 +16,8 @@
 | **Scènes** | Les automatismes : création, déclencheurs, minuteurs en cours, événements, et le détail du dernier passage de chaque scène pour comprendre ce qu'elle a fait. → [Scènes](scenes.md) |
 | **Calendrier** | Anniversaires et événements, affichés sur l'accueil. |
 | **Entités** | Pour chaque source : le nom, la pièce, l'élément, le groupe, l'unité et la visibilité de chaque entité. |
-| **Configuration** | Serveur MQTT, pièces, utilisateurs, sauvegarde et restauration, remise à zéro du quotidien des scènes. |
-| **Authentification** | Connexion, déconnexion, choix de la langue (français, anglais). |
+| **Configuration** | Serveur MQTT, pièces, utilisateurs, sauvegarde et restauration, remise à zéro du quotidien des scènes, et pour l'administrateur l'[état de la maison](etat.md). |
+| **Authentification** | Connexion, déconnexion, choix de la langue (français, anglais), clé du [serveur MCP](mcp.md). |
 
 Les pages visibles dépendent du niveau de l'utilisateur connecté : voir [Utilisateurs](utilisateurs.md).
 
@@ -45,6 +45,16 @@ Chaque valeur reçue est enregistrée dans InfluxDB (bucket `domotic`, une mesur
 ## La source `dknr`
 
 DKNR Domotic est lui-même une source, nommée `dknr`. Il publie les modes de la maison (automatisme général, jour / nuit, lumières, volets, chauffe-eau, son...) et des capteurs calculés sur les mêmes topics que les autres sources. → [Modes de la maison](modes.md)
+
+
+## Services en option
+
+| Service | Rôle |
+| --- | --- |
+| [Telegram](telegram.md) | Questions sur la maison, alertes et résumé journalier. |
+| [Home Assistant](home-assistant.md) | Recopie des pièces, noms, masquages et éléments dans Home Assistant. |
+| [Assistant (MCP)](mcp.md) | Lecture de l'installation par un assistant comme Claude. |
+| [Dépôt d'état](etat.md#depot-detat) | Envoi de ce qui est à vérifier à un service extérieur. |
 
 
 ## Sauvegarde

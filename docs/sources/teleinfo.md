@@ -42,6 +42,32 @@ Aucune variable supplémentaire n'est obligatoire. Pour utiliser une autre base 
     - Jeton, organisation et bucket ne sont appliqués qu'à la première initialisation.
 
 
+## Surveillance de la lecture
+
+Après une microcoupure ou un incident sur la machine hôte (une VM Proxmox dont le port USB est partagé, par exemple), la lecture peut rester bloquée ou ne donner que des trames illisibles. dknr-teleinfo surveille donc chaque port série :
+
+- le port passe **en défaut** après 5 trames mal décodées de suite, ou 60 secondes sans trame valide sur un port qui a déjà fonctionné ;
+- en défaut, le port est **fermé puis rouvert**, de nouveau après 1, 2, 4 et 8 minutes, puis toutes les 10 minutes ;
+- à partir de la troisième tentative, la **clé USB est aussi réinitialisée**, comme si elle était débranchée puis rebranchée, si le conteneur y a accès ;
+- le défaut est levé après 3 trames valides de suite.
+
+L'état est publié dans l'entité `FAULT` (`1` en défaut, `0` sinon), déclarée comme alerte.
+
+Pour autoriser la réinitialisation de la clé, partagez le bus USB avec le conteneur en décommentant ces lignes du `docker-compose.yaml` :
+
+```yaml
+    device_cgroup_rules:
+      - 'c 189:* rwm'
+    volumes:
+      - /dev/bus/usb:/dev/bus/usb
+```
+
+Le petit programme `dknr-usbreset` de l'image ne peut réinitialiser que la clé d'un port série que Node-RED a déjà le droit d'ouvrir. Sans ces lignes, la réinitialisation échoue simplement (le résultat apparaît dans le journal de Node-RED). Dans une VM Proxmox, elle est transmise à la clé partagée avec la VM.
+
+!!! tip "Si le défaut persiste"
+    La clé n'est probablement plus visible sous le même nom (revenue en `/dev/ttyUSB1`, par exemple) : redémarrez le conteneur, ou débranchez et rebranchez la clé. Pour limiter ce cas, partagez la clé avec la VM Proxmox **par son identifiant (vendor/product)** plutôt que par son port USB, et indiquez dans le `docker-compose.yaml` le chemin stable `/dev/serial/by-id/...` de la clé.
+
+
 ## MQTT
 
 Les valeurs sont publiées sur `dknr/get/teleinfo/<compteur>/<entité>`, avec leur discovery sur `dknr/discovery/teleinfo/...`. La source est en lecture seule.

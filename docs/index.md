@@ -23,14 +23,14 @@ flowchart LR
         W[Contrôleur Z-Wave]
         R[RFXtrx 433 MHz]
         T[Compteur Linky]
-        A[PAC, onduleurs, serrures, alarme]
+        A[PAC, onduleurs, serrures, alarme,<br/>réseau UniFi]
     end
     subgraph Sources DKNR
         SZ[dknr-zigbee]
         SW[dknr-zwave]
         SR[dknr-rfxcom]
         ST[dknr-teleinfo]
-        SA[dknr-daikin, dknr-nuki,<br/>dknr-zendure, dknr-apsystems,<br/>dknr-verisure, dknr-toshiba]
+        SA[dknr-daikin, dknr-nuki,<br/>dknr-zendure, dknr-apsystems,<br/>dknr-verisure, dknr-toshiba,<br/>dknr-unifi]
     end
     M[(Serveur MQTT<br/>topic dknr)]
     D[DKNR Domotic<br/>tableau de bord, scènes]
@@ -76,6 +76,7 @@ flowchart LR
 | [dknr-apsystems](sources/apsystems.md) | Onduleurs solaires APSystems, par l'API locale de l'ECU |
 | [dknr-verisure](sources/verisure.md) | Alarme Verisure France, par le cloud Verisure |
 | [dknr-toshiba](sources/toshiba.md) | Climatiseurs Toshiba avec module wifi, par le cloud Toshiba |
+| [dknr-unifi](sources/unifi.md) | Réseau UniFi en local : internet, appareils réseau, caméras Protect, NAS, présence des téléphones |
 | [dknr-alexa](integrations/alexa.md) | Partage des entités vers et depuis Amazon Alexa |
 
 Les images Docker sont publiées sur [Docker Hub](https://hub.docker.com/u/jcpd) et dans les [packages de l'organisation](https://github.com/orgs/dknr-domotic/packages), pour les architectures amd64 et arm64 (Raspberry Pi compris).

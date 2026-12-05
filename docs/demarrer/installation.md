@@ -11,7 +11,16 @@ Tous les projets DKNR s'installent de la même façon : une image Docker, un fic
 | `DKNR_PASSWORD` | Mot de passe de l'éditeur Node-RED (et d'InfluxDB, **8 caractères minimum** dans ce cas). |
 | `DKNR_SECRET` | Mot secret qui chiffre les identifiants enregistrés par Node-RED (mot de passe MQTT, jetons...). Le changer oblige à les ressaisir. Il sert aussi de jeton InfluxDB pour DKNR Domotic. |
 
-DKNR Domotic accepte en plus `DKNR_ADMIN_PASSWORD`, le mot de passe du compte `admin` de son tableau de bord (voir [Utilisateurs](../domotic/utilisateurs.md#le-compte-admin)).
+DKNR Domotic accepte en plus des variables facultatives :
+
+| Variable | Rôle |
+| --- | --- |
+| `DKNR_ADMIN_PASSWORD` | Mot de passe du compte `admin` du tableau de bord (voir [Utilisateurs](../domotic/utilisateurs.md#le-compte-admin)). |
+| `DKNR_TELEGRAM_TOKEN`, `DKNR_TELEGRAM_ID`, `DKNR_TELEGRAM_SUMMARY` | Bot Telegram (voir [Telegram](../domotic/telegram.md)). |
+| `DKNR_HA_URL`, `DKNR_HA_TOKEN` | Recopie des pièces et des noms dans Home Assistant (voir [Home Assistant](../domotic/home-assistant.md)). |
+| `DKNR_STATUS_URL`, `DKNR_STATUS_TOKEN` | Envoi de l'état de la maison à un service extérieur (voir [État de la maison](../domotic/etat.md#depot-detat)). |
+
+Certaines sources ont aussi leurs propres variables, décrites dans leur page (par exemple [UniFi](../sources/unifi.md#variables)).
 
 !!! warning "Gardez le même `DKNR_SECRET`"
     Les identifiants sont chiffrés avec `DKNR_SECRET`. Si vous recréez un conteneur avec une autre valeur, Node-RED ne pourra plus les lire : il faudra ressaisir la configuration MQTT.
